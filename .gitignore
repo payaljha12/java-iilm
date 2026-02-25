@@ -22,3 +22,276 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirGuard X | Smart AQI</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+nav h1{
+color:#00ffcc;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#00ffcc;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h2{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:600px;
+opacity:0.8;
+margin-bottom:30px;
+}
+
+.btn{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#00ffcc;
+color:black;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+/* MONITOR SECTION */
+
+.section{
+padding:120px 10%;
+text-align:center;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+padding:50px;
+border-radius:25px;
+box-shadow:0 0 40px rgba(0,255,200,0.2);
+max-width:600px;
+margin:auto;
+}
+
+input{
+padding:12px;
+border-radius:30px;
+border:none;
+width:220px;
+text-align:center;
+margin-right:10px;
+}
+
+/* AQI CIRCLE */
+
+.circle-wrapper{
+margin-top:40px;
+position:relative;
+width:180px;
+height:180px;
+margin-left:auto;
+margin-right:auto;
+}
+
+svg{
+transform:rotate(-90deg);
+}
+
+circle{
+fill:none;
+stroke-width:12;
+stroke-linecap:round;
+}
+
+.bg{
+stroke:rgba(255,255,255,0.2);
+}
+
+.progress{
+stroke:#00ffcc;
+stroke-dasharray:502;
+stroke-dashoffset:502;
+transition:1s ease;
+}
+
+.aqi-number{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:2rem;
+font-weight:700;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+margin-top:50px;
+background:rgba(0,0,0,0.5);
+}
+
+@media(max-width:768px){
+nav{
+padding:20px;
+}
+.hero h2{
+font-size:2rem;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>AirGuard X</h1>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#monitor">Monitor</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+<h2>Monitor Air Quality. Live Smart.</h2>
+<p>Clean UI. Smooth Experience. Real-Time Style Dashboard.</p>
+<button class="btn" onclick="document.getElementById('monitor').scrollIntoView()">Check AQI</button>
+</section>
+
+<section class="section" id="monitor">
+<div class="card">
+<h2>Live AQI Dashboard</h2>
+<br>
+<input type="text" id="city" placeholder="Enter City">
+<button class="btn" onclick="generateAQI()">Search</button>
+
+<div class="circle-wrapper">
+<svg width="180" height="180">
+<circle class="bg" cx="90" cy="90" r="80"/>
+<circle class="progress" cx="90" cy="90" r="80"/>
+</svg>
+<div class="aqi-number" id="aqiValue">--</div>
+</div>
+
+<p id="statusText" style="margin-top:20px;">Enter city to see AQI</p>
+
+</div>
+</section>
+
+<footer>
+© 2026 AirGuard X | Next Level UI 🚀
+</footer>
+
+<script>
+
+function generateAQI(){
+
+const city=document.getElementById("city").value;
+const progress=document.querySelector(".progress");
+const aqiValue=document.getElementById("aqiValue");
+const status=document.getElementById("statusText");
+
+if(city===""){
+alert("Enter a city bro 😭");
+return;
+}
+
+const aqi=Math.floor(Math.random()*400)+50;
+
+aqiValue.innerText=aqi;
+
+const percent=Math.min(aqi/400,1);
+const offset=502 - (502*percent);
+progress.style.strokeDashoffset=offset;
+
+if(aqi<=50){
+progress.style.stroke="lightgreen";
+status.innerText="Good 🟢";
+}
+else if(aqi<=100){
+progress.style.stroke="yellow";
+status.innerText="Moderate 🟡";
+}
+else if(aqi<=200){
+progress.style.stroke="orange";
+status.innerText="Unhealthy for Sensitive Groups 🟠";
+}
+else if(aqi<=300){
+progress.style.stroke="red";
+status.innerText="Unhealthy 🔴";
+}
+else{
+progress.style.stroke="purple";
+status.innerText="Hazardous ⚫";
+}
+
+}
+
+</script>
+
+</body>
+</html>
